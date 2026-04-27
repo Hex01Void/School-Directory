@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bonafide Certificate</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      margin: 30px;
+      color: #000;
+    }
+
+    .certificate-box {
+      border: 2px solid #000;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .header-box {
+      border: 2px solid black;
+      border-radius: 20px;
+      padding: 10px 25px;
+      margin-bottom: 25px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .header-section {
+      width: 30%;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .header-center {
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .header-center h2 {
+      color: rgb(4, 0, 0);
+      margin: 5px 0 0 0;
+      font-size: 18px;
+    }
+
+    .header-center h1 {
+      margin: 5px 0;
+      font-size: 22px;
+      color: #000;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+
+    .certificate-title {
+      text-align: center;
+      text-decoration: underline;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 30px 0 20px;
+    }
+
+    .form-content {
+      font-size: 16px;
+      line-height: 2;
+      padding: 0 15px;
+    }
+
+    .form-content input {
+      border: none;
+      border-bottom: 1px solid #000;
+      font-size: 16px;
+      width: 250px;
+      margin-left: 5px;
+      outline: none;
+    }
+
+    .form-content input.short {
+      width: 100px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      margin-top: 40px;
+      padding: 0 15px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 40px;
+      padding-right: 15px;
+      font-weight: bold;
+    }
+
+    .download-button {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .download-button button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .download-button button:hover {
+      background-color: #003366;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="certificate-box">
+
+    <!-- Header Box -->
+    <div class="header-box">
+      <div class="header">
+        <div class="header-section">
+          शाखा संकेतांक: 25.08.005<br><br>
+          श्री. बिपीन सदानंद परकर (बी.ए.एम. ए. बी.एड)<br>
+          मोब. ९४२२३९२३७६<br>
+          शाळा वेतन पथक क्रमांक: G-7
+        </div>
+
+        <div class="header-center header-section">
+          <h2>मालगुंड एज्युकेशन सोसायटीचे</h2>
+          <h1>बळीराम पारकर विद्यालय मालगुंड</h1>
+          <div>मु. पो. मालगुंड ता. जि. रत्नागिरी</div>
+        </div>
+
+        <div class="header-section" style="text-align: right;">
+          फोन: ०२३५७-२३५२४४<br>
+          Email ID: bpvmalgund2020@gmail.com<br>
+          शाळा यु-डायस क्र - 27320805302
+        </div>
+      </div>
+
+      <div class="top-line">
+        <div>/2025-26</div>
+        <div>Date: <input class="short" type="text" placeholder="DD/MM/YYYY"></div>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div class="certificate-title">BONAFIDE CERTIFICATE</div>
+
+    <!-- Form -->
+    <div class="form-content">
+      Certified that Kumari/Kumar <input type="text" placeholder="Full Name">
+      is studying in std <input class="short" type="text" placeholder="Std">
+      in our school during the academic year 2025-26.<br><br>
+
+      As per our School General Register, his/her birth date is <input type="text" placeholder="DD/MM/YYYY"><br>
+
+      And his/her Caste is <input type="text" placeholder="Caste">.<br><br>
+
+      (Gr. Reg-No.: <input class="short" type="text" placeholder="Register No.">)
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>
+        Place: Malgund<br>
+        Date: <input class="short" type="text" placeholder="DD/MM/YYYY">
+      </div>
+    </div>
+
+    <div class="signature">Sign & Stamp</div>
+  </div>
+
+  <!-- Button -->
+  <div class="download-button">
+    <button id="downloadDocx">Download Bonafide Certificate</button>
+  </div>
+
+  <script>
+    const url = new URLSearchParams(window.location.search);
+    const name = url.get("name") || "";
+    const std = url.get("std") || "";
+    const birthdate = url.get("birthdate") || "";
+    const caste = url.get("caste") || "";
+    const regNo = url.get("reg_no") || "";
+
+    const inputs = document.querySelectorAll(".form-content input");
+    inputs[0].value = name;
+    inputs[1].value = std;
+    inputs[2].value = birthdate;
+    inputs[3].value = caste;
+    inputs[4].value = regNo;
+
+    const today = new Date().toLocaleDateString("en-GB");
+    document.querySelectorAll('input[placeholder="DD/MM/YYYY"]').forEach(i => i.value = today);
+
+    document.getElementById("downloadDocx").addEventListener("click", () => {
+    const reg_no = new URLSearchParams(window.location.search).get("reg_no");
+    if (!reg_no) {
+      alert("Missing registration number.");
+      return;
+    }
+    window.location.href = `/api/bonafide-certificate/${encodeURIComponent(reg_no)}`;
+  });
+</script>
+
+
+</body>
+</html>

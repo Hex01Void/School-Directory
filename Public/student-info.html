@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Info</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #fdf2f8);
+      color: #111827;
+    }
+
+    header {
+      background-color: #003366;
+      padding: 0;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    nav {
+      background-color: #0055a5;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 0 20px 20px 20px;
+      text-align: center;
+      max-width: 100vw;
+      margin: 0 auto;
+    }
+
+    form {
+      text-align: left;
+      width: 95vw;
+      margin: 0 auto 40px;
+      background:#eef2ff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+    }
+
+    .form-column {
+      flex: 1 1 45%;
+      min-width: 300px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .button-row button {
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+      padding: 10px 25px;
+      border-radius: 5px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003366;
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <h1>Student Information</h1>
+  <form id="student-info-form">
+    <div class="form-column">
+      <label>Student Name: <input type="text" name="name" required></label>
+      <label>Mother's Name: <input type="text" name="motherName" required></label>
+      <label>Father's Name: <input type="text" name="fatherName" required></label>
+      <label>Saral ID: <input type="text" name="ID" required></label>
+      <label>Register Number: <input type="text" name="number" required></label>
+      <label>Standard: <input type="text" name="std" required></label>
+      <label>Date of Birth: <input type="text" name="DOB" required></label>
+      <label>Aadhar Number: <input type="text" name="aadharNo" required></label>
+      <label>Date of Admission: <input type="text" name="date" required></label>
+      <label>Contact: <input type="text" name="contact" required></label>
+    </div>
+    <div class="form-column">
+      <label>Nationality: <input type="text" name="nationality" required></label>
+      <label>Place of Birth: <input type="text" name="POB" required></label>
+      <label>State: <input type="text" name="state" required></label>
+      <label>Taluka: <input type="text" name="Tal" required></label>
+      <label>Religion: <input type="text" name="religion" required></label>
+      <label>Cast: <input type="text" name="cast" required></label>
+      <label>Last School attended & Standard: <input type="text" name="lastSchool" required></label>
+      <label>Date of Leaving School: <input type="text" name="dateofleaving"></label>
+      <label>Reason of Leaving School: <input type="text" name="reason"></label>
+      <label>Remark: <input type="text" name="status" required></label>
+    </div>
+
+  </form>
+
+    <div class="button-row">
+      <button type="button" onclick="redirectToBonafide()">Generate Bonafide Certificate</button>
+      <button type="button" onclick="redirectToLC()">Generate Leaving Certificate</button>
+    </div>
+  
+</main>
+
+<script>
+  function redirectToBonafide() {
+    const name = document.querySelector('input[name="name"]').value;
+    const std = document.querySelector('input[name="std"]').value;
+    const birthdate = document.querySelector('input[name="DOB"]').value;
+    const caste = document.querySelector('input[name="cast"]').value; // fixed: was religionCast (wrong)
+    const regNo = document.querySelector('input[name="number"]').value;
+
+    if (!name || !std || !birthdate || !caste || !regNo) {
+      alert("Please fill out all required fields.");
+      return;
+    }
+
+    const query = new URLSearchParams({
+      name,
+      std,
+      birthdate,
+      caste,
+      reg_no: regNo
+    }).toString();
+
+    window.location.href = `/bonafide.html?${query}`;
+  }
+
+  function redirectToLC() {
+    const regNo = document.querySelector('input[name="number"]').value.trim();
+    if (!regNo) {
+      alert("Please enter the Register Number first.");
+      return;
+    }
+    window.location.href = `/leaving-certificate.html?regNo=${encodeURIComponent(regNo)}`;
+  }
+
+  // Auto-fill logic
+  const params = new URLSearchParams(window.location.search);
+  const query = params.get('query');
+
+  if (query) {
+    fetch(`/api/students/search?query=${encodeURIComponent(query)}`)
+      .then(res => {
+        if (!res.ok) throw new Error("Student not found");
+        return res.json();
+      })
+      .then(student => {
+        document.querySelectorAll('input').forEach(input => {
+          if (student[input.name]) input.value = student[input.name];
+        });
+      })
+      .catch(() => alert("Student not found."));
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Leaving Certificate - BPV</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #fdf2f8);
+      color: #111827;
+    }
+
+    .certificate {
+      background: white;
+      width: 800px;
+      margin: auto;
+      padding: 40px;
+      border: 1px solid black;
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin: 0;
+    }
+
+    .top-text {
+      font-size: 12px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .meta {
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .meta span {
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    td {
+      border: 1px solid #000;
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    .btn-download {
+      display: block;
+      margin: 40px auto;
+      padding: 10px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      background-color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate" id="certificate">
+    <h2>LEAVING CERTIFICATE</h2>
+    <p class="top-text">
+      (See Rules 17 & 52 in Chapter II, Section II of the Revised Grant-in-aid Code of 1963)<br>
+      (No changes to this certificate may be made except by the issuing authority.)
+    </p>
+    <h3>EDUCATION MALGUND SOCIETY'S<br>BALIRAM PARKAR VIDYALAY</h3>
+    <p class="meta">
+      At & Post: Malgund, Tal & Dist: Ratnagiri<br>
+      Medium: Marathi &nbsp;&nbsp; L.C. No.: 7982<br>
+      U-DISE No.: 27320805302 &nbsp;&nbsp; Email: bpvmalgund2020@gmail.com<br>
+      H.M. Mob. No.: 9422392376
+    </p>
+    <p class="meta">
+      <span>S.S.C. Board Index No.: 25.08.005</span>
+     
+      <span>Certificate No.: ____________</span>
+    </p>
+
+    <table>
+      <tr><td>Register Number</td><td><input id="number" /></td></tr>
+      <tr><td>Student ID</td><td><input id="ID" /></td></tr>
+      <tr><td>UID No. (Aadhar Card)</td><td><input id="aadharNo" /></td></tr>
+      <tr><td>1. Full Name</td><td><input id="name" /></td></tr>
+      <tr><td>Mother's Name</td><td><input id="motherName" /></td></tr>
+      <tr><td>2. Nationality</td><td><input id="nationality" /></td></tr>
+      <tr><td>Mother Tongue</td><td><input id="motherTongue" value="Marathi" /></td></tr>
+      <tr><td>3. Religion</td><td><input id="religion" /></td></tr>
+      <tr><td>Caste</td><td><input id="cast" /></td></tr>
+      <tr><td>4. Place of Birth</td><td><input id="POB" /></td></tr>
+      <tr><td>5. Date of Birth</td><td><input id="DOB" /></td></tr>
+      <tr><td>6. Last School & Std</td><td><input id="lastschool" /></td></tr>
+      <tr><td>7. Date of Admission</td><td><input id="date" /></td></tr>
+      <tr><td>8. Progress: Good</td><td>Conduct: Good</td></tr>
+      <tr><td>10. Date of Leaving</td><td><input id="datofleaving" /></td></tr>
+      <tr><td>11. Std Currently Studying</td><td><input id="std" /></td></tr>
+      <tr><td>12. Reason for Leaving</td><td><input id="reason" /></td></tr>
+      <tr><td>13. Remarks</td><td><input id="status" /></td></tr>
+    </table>
+
+    <p class="note">Certified that the above information is in accordance with the School Register.</p>
+
+    <div class="sign-row">
+      <span>Date: _____________</span>
+      <span>Signature: ________________</span>
+    </div>
+  </div>
+
+  <button class="btn-download" onclick="downloadLC()">Download Leaving Certificate</button>
+
+  <script>
+  window.onload = async function () {
+    const params = new URLSearchParams(window.location.search);
+    const regNo = params.get("regNo");
+
+    if (!regNo) {
+      alert("Missing Register Number");
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/students/${regNo}`);
+      if (!res.ok) throw new Error("Not found");
+      const student = await res.json();
+
+      // fill form
+      for (const key in student) {
+        const input = document.getElementById(key);
+        if (input) input.value = student[key];
+      }
+    } catch (err) {
+      alert("Student not found.");
+    }
+  };
+
+  function downloadLC() {
+    const regNo = document.getElementById("number")?.value;
+    if (!regNo) return alert("Missing register number.");
+    window.location.href = `/api/leaving-certificate/${encodeURIComponent(regNo)}`;
+  }
+</script>
+
+</body>
+</html>

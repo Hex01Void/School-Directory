@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Homepage with Full Width Student Form</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #fdf2f8);
+      color: #111827;
+    }
+
+    header {
+      background-color: #003366;
+      padding: 0;
+      text-align: center;
+      border-radius: 8px;
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    header img {
+      width: 100%;
+      height: auto;
+      display:block;
+      object-fit: cover;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(30, 64, 175, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 1rem 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #3b82f6;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 100vw;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      margin-bottom: 1rem;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+
+    form {
+      text-align: left;
+      width: 95vw;
+      margin: 0 auto 40px;
+      background:#eef2ff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      background-color: #f0f4ff
+    }
+
+    .form-column {
+      flex: 1 1 45%;
+      min-width: 300px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background-color: #003366;
+    }
+
+    .button-group {
+      width: 100%;
+      text-align: center;
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.postimg.cc/02G9z9VC/school-building.webp" alt="School Logo" />
+</header>
+
+<!-- ✅ NAVIGATION BAR -->
+<nav>
+  <a href="#studentInfoSection">Student Info</a>
+  <a href="#registrationForm">Registration Form</a>
+  <a href="#aboutUs">About Us</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <!-- ✅ Student Info Section -->
+  <section id="studentInfoSection"><br><br><br>
+    <h2>Student Information</h2>
+    <form id="searchForm">
+      <label>Search student by Name/Register no.:
+        <input type="text" id="searchQuery" name="searchQuery" />
+      </label>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <!-- ✅ Registration Section -->
+  <section id="registrationForm"><br><br><br>
+    <h2>Student Record Entry Form</h2>
+    <form id="studentForm"; onsubmit="showStudent(); return false;"; onsubmit="showMessage(); return false;">
+      <div class="form-column">
+      <label>Student Name: <input type="text" name="name" required></label>
+      <label>Mother's Name: <input type="text" name="motherName" required></label>
+      <label>Father's Name: <input type="text" name="fatherName" required></label>
+      <label>Saral ID: <input type="text" name="ID" required></label>
+      <label>Register Number: <input type="text" name="number" required></label>
+      <label>Standard: <input type="text" name="std" required></label>
+      <label>Date of Birth: <input type="text" name="DOB" required></label>
+      <label>Aadhar Number: <input type="text" name="aadharNo" required></label>
+      <label>Date of Admission: <input type="text" name="date" required></label>
+      <label>Contact: <input type="text" name="contact" required></label>
+    </div>
+    <div class="form-column">
+      <label>Nationality: <input type="text" name="nationality" required></label>
+      <label>Place of Birth: <input type="text" name="POB" required></label>
+      <label>State: <input type="text" name="state" required></label>
+      <label>Taluka: <input type="text" name="Tal" required></label>
+      <label>Religion: <input type="text" name="religion" required></label>
+      <label>Cast: <input type="text" name="cast" required></label>
+      <label>Last School attended & Standard: <input type="text" name="lastSchool" required></label>
+      <label>Date of Leaving School: <input type="text" name="dateofleaving"></label>
+      <label>Reason of Leaving School: <input type="text" name="DOB"></label>
+      <label>Remark: <input type="text" name="status" required></label>
+    </div>
+      <div class="button-group">
+        <button type="submit">Add Student</button>
+        <button type="button" id="downloadExcel">Download Excel</button>
+
+      </div>
+    </form>
+    <script>
+  function showStudent() {
+    alert("Student added");
+  }
+</script>
+<script>
+  function showMessage() {
+    alert("Downloading Excel");
+  }
+</script>
+  </section>
+
+  <!-- ✅ About Us Section -->
+  <section id="aboutUs"><br><br><br>
+    <h2>About Us</h2>
+    <p><strong>Malgund Education Society</strong> has been providing education for over 83 years the Malgund Education Society has been serving with excellence and dedication in the fields of education and social welfare in the holy village of Malgund — the birthplace of the renowned poet ‘Keshavsut’ — located near the famous pilgrimage site of Ganpatipule.
+</p>
+<p>The Malgund Education Society was established on the auspicious occasion of Vijayadashami, on October 10, 1940. At that time, there were no proper facilities for secondary education in the Malgund area and nearby villages like Jaigad, Saitavade, Varvade, Kalzondi, Nivendi, Ganpatipule, and Nevre — about 10 to 15 villages in total.
+</p>
+<p>Only children from wealthy families could afford to go to Ratnagiri for secondary education. Children of farmers and poor families were deprived of this opportunity. During that period, some respected individuals came forward and decided to start a secondary school. As a result, ‘New English School’ was founded.
+Mr. Govind Vitthal Patwardhan served as the first teacher of the school. The founder, Mr. Vitthal Kero Mehendale, donated 2 acres of land for the school. Later, Mr. Baliram Bhikaji Parkar donated Rs. 5,000 (Rupees five thousand), and the school was renamed ‘Baliram Parkar Vidyalaya’ in his honor.
+</p>
+<p>Students from about 10 to 15 nearby villages had to travel to Ratnagiri for higher education. To address this, the Society established Murari alias Bhai Mayekar Junior College in Malgund in June 1982, through the efforts of then-President Shinde Guruji, Vice President Bhaisaheb Mayekar, and the school principal Mr. Sadanand Parkar.
+This provided the children of poor farming families in the Malgund area with access to higher education.</p>
+</form>
+    
+  </section>
+
+ <!-- ✅ Staff Communication Section -->
+<section id="contact"><br><br><br>
+  <h2>Staff Communication</h2>
+  <p style="font-size: 14px; color: #555;">
+    This section is for internal communication between faculty/staff and the school administration only.
+  </p>
+
+  <form>
+    <label for="staffName">Staff Name:</label>
+    <input type="text" id="staffName" placeholder="Enter staff name" required>
+
+    <label for="department">Department / Role:</label>
+    <input type="text" id="department" placeholder="e.g. Teaching / Administration" required>
+
+    <label for="email">Official Email ID:</label>
+    <input type="email" id="email" placeholder="staff@school.edu" required>
+
+    <label for="message">Purpose / Request Details:</label>
+    <textarea id="message" rows="5" placeholder="Enter your official request..." required></textarea>
+
+    <button type="submit">Submit Request</button>
+  </form>
+</section>
+</main>
+
+
+<script>
+// Handle form submission
+document.getElementById('studentForm').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  const student = {};
+  formData.forEach((value, key) => student[key] = value);
+  const response = await fetch('/api/students', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(student)
+  });
+  if (response.ok) {
+    alert("Student data saved successfully!");
+    event.target.reset();
+  } else {
+    alert("Failed to save student data.");
+  }
+});
+
+// Download Excel
+document.getElementById('downloadExcel').addEventListener('click', () => {
+  window.location.href = '/api/students/export';
+});
+
+// Search Student
+document.getElementById('searchForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const query = document.getElementById('searchQuery').value.trim();
+  if (!query) {
+    alert("Enter name or register number.");
+    return;
+  }
+  window.location.href = `/student-info.html?query=${encodeURIComponent(query)}`;
+});
+</script>
+
+</body>
+</html>
